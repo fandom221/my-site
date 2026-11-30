@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VORTEX — Minecraft Launcher</title>
+<style>
+:root {
+  --bg:#090812;
+  --panel:#141222;
+  --purple:#7739ed;
+  --blue:#477bfa;
+  --text:#f8f6ff;
+  --muted:#aaa5bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,90%);margin:auto}
+header{height:75px;position:sticky;top:0;z-index:50;background:#0b0916ed;border-bottom:1px solid #ffffff15}
+nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:22px;font-weight:950}
+.logo-icon{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#7028df,#3268e9);margin-right:8px}
+.gradient{background:linear-gradient(100deg,#bd8aff,#638aff,#67caff);color:transparent;background-clip:text}
+.navlinks{display:flex;gap:25px;color:#b5afc7;font-size:13px}
+.navlinks a:hover{color:white}
+.language-wrap{padding:10px;border:1px solid #ffffff20;border-radius:10px}
+.language-wrap select{width:125px;background:transparent;color:white;border:0;outline:0;font-weight:bold}
+.language-wrap option{background:#141222;color:white}
+.btn{display:inline-flex;padding:14px 22px;border-radius:12px;background:linear-gradient(110deg,#702bdc,#4079f5);color:white;font-weight:bold;font-size:13px;border:0;cursor:pointer}
+.btn.secondary{background:#ffffff0c;border:1px solid #ffffff20}
+.hero{min-height:650px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px;padding:80px 0}
+.label{display:inline-block;padding:10px 15px;border-radius:40px;background:#7135df20;border:1px solid #9b71ff55;color:#d0b7ff;font-size:11px;letter-spacing:1px}
+h1{font-size:clamp(55px,8vw,95px);line-height:.97;letter-spacing:-5px;margin:28px 0}
+.hero p{font-size:15px;line-height:1.9;color:var(--muted);max-width:540px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;font-size:11px;color:var(--muted)}
+.hero-art{height:380px;border-radius:26px;border:1px solid #ffffff18;background:radial-gradient(ellipse,#5629a84d,transparent 65%),linear-gradient(145deg,#1b172e,#101426);display:flex;align-items:center;justify-content:center;position:relative}
+.hero-v{font-size:210px;font-weight:1000;background:linear-gradient(135deg,#d3adff,#6e76ff,#67caff);color:transparent;background-clip:text}
+.art-caption{position:absolute;bottom:25px;font-size:10px;letter-spacing:4px;color:#a99bc9}
+section{padding:80px 0}
+.center{text-align:center}
+h2{font-size:clamp(30px,5vw,45px);margin:14px 0}
+.subtitle{font-size:13px;color:var(--muted);line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:35px}
+.card{background:linear-gradient(145deg,#181527,#10111d);border:1px solid #ffffff13;border-radius:18px;padding:25px}
+.card-icon{font-size:27px;margin-bottom:18px}
+.card h3{font-size:16px;margin-bottom:10px}
+.card p{font-size:12px;line-height:1.8;color:var(--muted)}
+.library,.telegram-box{padding:32px;border-radius:23px;border:1px solid #ffffff18;background:#141222}
+.library-item{display:flex;justify-content:space-between;gap:15px;padding:17px;border:1px solid #ffffff13;background:#ffffff06;border-radius:13px;margin-top:13px;font-size:13px}
+.tag{font-size:10px;color:#c8acff;background:#773ee52d;padding:8px 11px;border-radius:30px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:35px}
+.step{border-left:2px solid #824cf4;padding:6px 0 6px 18px}
+.step small{color:#b991ff;font-weight:bold}
+.step h3{margin:10px 0}
+.step p{font-size:12px;line-height:1.8;color:var(--muted)}
+.faq{max-width:760px;margin:35px auto}
+.faq-item{border-bottom:1px solid #ffffff16;padding:19px 0}
+.faq-question{background:none;border:0;color:white;width:100%;display:flex;justify-content:space-between;text-align:left;font-weight:bold;font-size:14px;cursor:pointer}
+.faq-answer{display:none;color:var(--muted);font-size:13px;line-height:1.8;padding-top:12px}
+.faq-item.active .faq-answer{display:block}
+footer{padding:30px 0;border-top:1px solid #ffffff15;color:#9690a8;font-size:11px}
+.footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+@media(max-width:760px){
+ nav{gap:8px}
+ .navlinks{display:none;position:absolute;top:75px;left:0;right:0;background:#111020;padding:25px;flex-direction:column}
+ .navlinks.open{display:flex}
+ .hero-grid{grid-template-columns:1fr;padding:60px 0}
+ .hero-art{height:270px}
+ h1{letter-spacing:-3px}
+ .cards,.steps{grid-template-columns:1fr}
+ .language-wrap{margin-left:auto}
+ .language-wrap select{width:110px}
+ .telegram-top{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="container">
+<a class="logo" href="#home"><span class="logo-icon">V</span>VORTEX<span class="gradient">.</span></a>
+
+<div class="navlinks" id="navlinks">
+<a href="#home" data-i="home">Головна</a>
+<a href="#features" data-i="features">Особливості</a>
+<a href="#library" data-i="packs">Збірки</a>
+<a href="#news" data-i="news">Новини</a>
+<a href="#roadmap" data-i="development">Розробка</a>
+<a href="https://t.me/Vortex_Launcher" target="_blank" data-i="support">Техпідтримка</a>
+</div>
+
+<div class="language-wrap">
+<select id="languageSelect" aria-label="Мова">
+<option value="uk">Українська</option>
+<option value="en">English</option>
+<option value="ru">Русский</option>
+</select>
+</div>
+
+<a class="btn telegram-top" href="https://t.me/VortexLauncherNews">✈ Telegram</a>
+<button onclick="toggleMenu()" style="background:none;color:white;border:0;font-size:24px">☰</button>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<div class="label" id="heroLabel">✦ НОВА ЕРА MINECRAFT</div>
+<h1 id="heroSlogan">ГРАЙ<br><span class="gradient">БЕЗ</span><br>МЕЖ.</h1>
+<p id="heroDescription">VORTEX — твій новий ігровий світ. Власний лаунчер Minecraft, цікаві збірки та зручні можливості. Усе безкоштовно. Усе в одному місці.</p>
+<div class="actions">
+<a href="#library" class="btn" id="explore">Досліджуйте Vortex →</a>
+<a href="https://t.me/VortexLauncherNews" class="btn secondary">✈ Telegram</a>
+</div>
+<div class="hero-meta">
+<span id="meta1">✦ 100% безкоштовно</span>
+<span id="meta2">✦ Java & Bedrock</span>
+<span id="meta3">✦ У розробці</span>
+</div>
+</div>
+
+<div class="hero-art">
+<div class="hero-v">V</div>
+<div class="art-caption" id="artCaption">ТВОЯ ГРА. ТВІЙ VORTEX.</div>
+</div>
+</div>
+</section>
+
+<section id="features">
+<div class="container center">
+<h2 id="featuresTitle">Твоя гра. Твої правила.</h2>
+<p class="subtitle" id="featuresSub">Створюємо зручну ігрову платформу для Minecraft.</p>
+<div class="cards" id="featureCards"></div>
+</div>
+</section>
+
+<section id="library">
+<div class="container">
+<div class="library">
+<h2 id="libraryTitle">Ігрова колекція</h2>
+<p class="subtitle" id="librarySub">Готуємо контент до офіційного запуску.</p>
+<div id="libraryItems"></div>
+</div>
+</div>
+</section>
+
+<section id="news">
+<div class="container center">
+<div class="telegram-box">
+<div style="font-size:45px">✈</div>
+<h2 id="newsTitle">Новини Vortex</h2>
+<p class="subtitle" id="newsText">Підписуйся на офіційний канал та стеж за розробкою.</p>
+<br>
+<a class="btn" id="newsButton" href="https://t.me/VortexLauncherNews">Підписатися на Telegram →</a>
+</div>
+</div>
+</section>
+
+<section id="roadmap">
+<div class="container">
+<h2 id="roadmapTitle">Шлях до релізу</h2>
+<p class="subtitle" id="roadmapSub">Крок за кроком створюємо Vortex.</p>
+<div class="steps" id="roadmapSteps"></div>
+</div>
+</section>
+
+<section id="faq">
+<div class="container">
+<h2 class="center" id="faqTitle">Часті запитання</h2>
+<div class="faq" id="faqItems"></div>
+</div>
+</section>
+
+<section>
+<div class="container center">
+<div class="telegram-box">
+<h2 id="joinTitle">Стань частиною історії.</h2>
+<p class="subtitle" id="joinText">Приєднуйся до спільноти та стеж за розвитком проєкту.</p>
+<br>
+<a class="btn" href="https://t.me/VortexLauncherNews">✈ Telegram</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footer-row">
+<strong>VORTEX © 2026</strong>
+<a href="https://t.me/Vortex_Launcher" id="supportFooter">Техпідтримка: @Vortex_Launcher</a>
+<a href="https://t.me/VortexLauncherNews">Telegram</a>
+</div>
+</footer>
+
+<script>
+const translations = {
+uk:{
+nav:['Головна','Особливості','Збірки','Новини','Розробка','Техпідтримка'],
+slogan:['ГРАЙ','БЕЗ','МЕЖ.'],
+label:'✦ НОВА ЕРА MINECRAFT',
+description:'VORTEX — твій новий ігровий світ. Власний лаунчер Minecraft, цікаві збірки та зручні можливості. Усе безкоштовно. Усе в одному місці.',
+explore:'Досліджуйте Vortex →',
+meta:['✦ 100% безкоштовно','✦ Java & Bedrock','✦ У розробці'],
+caption:'ТВОЯ ГРА. ТВІЙ VORTEX.',
+features:'Твоя гра. Твої правила.',
+featuresSub:'Створюємо зручну ігрову платформу для Minecraft.',
+cards:[
+['🎮','Зручний лаунчер','Сучасний інтерфейс, простий запуск і керування версіями.'],
+['📦','Ігрові збірки','Цікаві добірки модів для кожного.'],
+['💜','Усе безкоштовно','Без платних підписок та закритих основних функцій.'],
+['⚡','Java та Bedrock','Плануємо підтримку двох видань Minecraft.'],
+['🎨','Персоналізація','Налаштування зовнішнього вигляду та індивідуальний стиль.'],
+['🔄','Оновлення','Покращення, виправлення та нові можливості.'],
+['✨','Vortex Free Visuals','Безкоштовні особисті візуали та ефекти. У розробці.'],
+['📱','Java Mobile','Досліджуємо можливість запуску Java на телефонах. У розробці.']
+],
+libraryTitle:'Ігрова колекція',
+librarySub:'Готуємо контент до офіційного запуску.',
+library:[
+['Ігрові версії та модифікації','СКОРО'],
+['Нові ігрові можливості','СКОРО'],
+['Фірмова збірка проєкту','У РОЗРОБЦІ'],
+['Особисті безкоштовні візуали','У РОЗРОБЦІ'],
+['Java Edition на телефонах','У РОЗРОБЦІ'],
+['Пошук модів за версіями та категоріями','У ПЛАНАХ'],
+['Особисті профілі та обрані збірки','У ПЛАНАХ']
+],
+news:'Новини Vortex',
+newsText:'Підписуйся на офіційний канал. Стеж за розробкою та отримуй анонси.',
+newsButton:'Підписатися на Telegram →',
+roadmap:'Шлях до релізу',
+roadmapSub:'Крок за кроком створюємо Vortex.',
+steps:[
+['01 / ЗАРАЗ','Розробка','Створення лаунчера, інтерфейсу та основних функцій.'],
+['02 / ДАЛІ','Тестування','Перевірка стабільності та виправлення помилок.'],
+['03 / МАЙБУТНЄ','Офіційний реліз','Запуск лаунчера та безкоштовні завантаження.']
+],
+faqTitle:'Часті запитання',
+faq:[
+['Vortex буде безкоштовним?','Так! Проєкт задуманий як безкоштовний.'],
+['Де завантажити лаунчер?','Посилання з’явиться після офіційного релізу.'],
+['Де читати новини?','В офіційному Telegram-каналі @VortexLauncherNews.'],
+['Чи буде Java на телефоні?','Ми досліджуємо таку можливість. Функція ще не готова.']
+],
+join:'Стань частиною історії.',
+joinText:'Приєднуйся до спільноти та стеж за розвитком проєкту.',
+support:'Техпідтримка: @Vortex_Launcher'
+},
+en:{
+nav:['Home','Features','Game packs','News','Development','Support'],
+slogan:['PLAY','WITHOUT','LIMITS.'],
+label:'✦ A NEW ERA OF MINECRAFT',
+description:'VORTEX is your new gaming world. A Minecraft launcher with curated packs and convenient features. Everything is free. All in one place.',
+explore:'Explore Vortex →',
+meta:['✦ 100% free','✦ Java & Bedrock','✦ In development'],
+caption:'YOUR GAME. YOUR VORTEX.',
+features:'Your game. Your rules.',
+featuresSub:'Building a convenient gaming platform for Minecraft.',
+cards:[
+['🎮','Easy launcher','A modern interface and simple game version management.'],
+['📦','Game packs','Curated mod collections for everyone.'],
+['💜','Completely free','No paid subscriptions or locked core features.'],
+['⚡','Java & Bedrock','We plan to support both Minecraft editions.'],
+['🎨','Personalization','Customize the look and feel of your game.'],
+['🔄','Updates','Improvements, fixes and new features.'],
+['✨','Vortex Free Visuals','Free personal visuals and effects. In development.'],
+['📱','Java Mobile','Exploring Minecraft Java on phones. In development.']
+],
+libraryTitle:'Game library',
+librarySub:'Preparing content for the official launch.',
+library:[
+['Game versions and mods','COMING SOON'],
+['New gameplay features','COMING SOON'],
+['Official project modpack','IN DEVELOPMENT'],
+['Personal free visuals','IN DEVELOPMENT'],
+['Java Edition on phones','IN DEVELOPMENT'],
+['Mod search by version and category','PLANNED'],
+['Personal profiles and favorite packs','PLANNED']
+],
+news:'Vortex news',
+newsText:'Follow the official channel for development updates and announcements.',
+newsButton:'Subscribe on Telegram →',
+roadmap:'Road to release',
+roadmapSub:'Building Vortex step by step.',
+steps:[
+['01 / NOW','Development','Creating the launcher, interface and core features.'],
+['02 / NEXT','Testing','Checking stability and fixing bugs.'],
+['03 / FUTURE','Official release','Launcher launch and free downloads.']
+],
+faqTitle:'Frequently asked questions',
+faq:[
+['Will Vortex be free?','Yes! The project is designed to be free.'],
+['Where can I download it?','The download link will appear after the official release.'],
+['Where can I read the news?','On the official Telegram channel @VortexLauncherNews.'],
+['Will Java work on phones?','We are exploring this possibility. The feature is not ready yet.']
+],
+join:'Become part of the story.',
+joinText:'Join the community and follow the project.',
+support:'Support: @Vortex_Launcher'
+},
+ru:{
+nav:['Главная','Возможности','Сборки','Новости','Разработка','Техподдержка'],
+slogan:['ИГРАЙ','БЕЗ','ГРАНИЦ.'],
+label:'✦ НОВАЯ ЭРА MINECRAFT',
+description:'VORTEX — твой новый игровой мир. Собственный Minecraft лаунчер, интересные сборки и удобные возможности. Всё бесплатно. Всё в одном месте.',
+explore:'Исследовать Vortex →',
+meta:['✦ 100% бесплатно','✦ Java и Bedrock','✦ В разработке'],
+caption:'ТВОЯ ИГРА. ТВОЙ VORTEX.',
+features:'Твоя игра. Твои правила.',
+featuresSub:'Создаём удобную игровую платформу для Minecraft.',
+cards:[
+['🎮','Удобный лаунчер','Современный интерфейс и простой запуск игровых версий.'],
+['📦','Игровые сборки','Интересные подборки модов для каждого.'],
+['💜','Всё бесплатно','Без платных подписок и закрытых основных функций.'],
+['⚡','Java и Bedrock','Планируем поддержку двух изданий Minecraft.'],
+['🎨','Персонализация','Настройки внешнего вида и индивидуальный стиль.'],
+['🔄','Обновления','Улучшения, исправления и новые возможности.'],
+['✨','Vortex Free Visuals','Бесплатные личные визуалы и эффекты. В разработке.'],
+['📱','Java Mobile','Изучаем возможность запуска Java на телефонах. В разработке.']
+],
+libraryTitle:'Игровая коллекция',
+librarySub:'Готовим контент к официальному запуску.',
+library:[
+['Игровые версии и модификации','СКОРО'],
+['Новые игровые возможности','СКОРО'],
+['Фирменная сборка проекта','В РАЗРАБОТКЕ'],
+['Личные бесплатные визуалы','В РАЗРАБОТКЕ'],
+['Java Edition на телефонах','В РАЗРАБОТКЕ'],
+['Поиск модов по версиям и категориям','В ПЛАНАХ'],
+['Личные профили и избранные сборки','В ПЛАНАХ']
+],
+news:'Новости Vortex',
+newsText:'Подписывайся на официальный канал. Следи за разработкой и получай анонсы.',
+newsButton:'Подписаться на Telegram →',
+roadmap:'Путь к релизу',
+roadmapSub:'Шаг за шагом создаём Vortex.',
+steps:[
+['01 / СЕЙЧАС','Разработка','Создание лаунчера, интерфейса и основных функций.'],
+['02 / ДАЛЕЕ','Тестирование','Проверка стабильности и исправление ошибок.'],
+['03 / БУДУЩЕЕ','Официальный релиз','Запуск лаунчера и бесплатные загрузки.']
+],
+faqTitle:'Частые вопросы',
+faq:[
+['Vortex будет бесплатным?','Да! Проект задуман как бесплатный.'],
+['Где скачать лаунчер?','Ссылка появится после официального релиза.'],
+['Где читать новости?','В официальном Telegram-канале @VortexLauncherNews.'],
+['Будет ли Java на телефоне?','Мы изучаем такую возможность. Функция пока не готова.']
+],
+join:'Стань частью истории.',
+joinText:'Присоединяйся к сообществу и следи за развитием проекта.',
+support:'Техподдержка: @Vortex_Launcher'
+}
+};
+
+function render(lang){
+const t=translations[lang]||translations.uk;
+document.documentElement.lang=lang;
+
+document.querySelectorAll('#navlinks a').forEach((el,i)=>el.textContent=t.nav[i]);
+document.getElementById('heroLabel').textContent=t.label;
+document.getElementById('heroSlogan').innerHTML=
+t.slogan[0]+'<br><span class="gradient">'+t.slogan[1]+'</span><br>'+t.slogan[2];
+document.getElementById('heroDescription').textContent=t.description;
+document.getElementById('explore').textContent=t.explore;
+document.getElementById('meta1').textContent=t.meta[0];
+document.getElementById('meta2').textContent=t.meta[1];
+document.getElementById('meta3').textContent=t.meta[2];
+document.getElementById('artCaption').textContent=t.caption;
+
+document.getElementById('featuresTitle').textContent=t.features;
+document.getElementById('featuresSub').textContent=t.featuresSub;
+document.getElementById('featureCards').innerHTML=t.cards.map(c=>
+`<article class="card"><div class="card-icon">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></article>`
+).join('');
+
+document.getElementById('libraryTitle').textContent=t.libraryTitle;
+document.getElementById('librarySub').textContent=t.librarySub;
+document.getElementById('libraryItems').innerHTML=t.library.map(c=>
+`<div class="library-item"><span>${c[0]}</span><span class="tag">${c[1]}</span></div>`
+).join('');
+
+document.getElementById('newsTitle').textContent=t.news;
+document.getElementById('newsText').textContent=t.newsText;
+document.getElementById('newsButton').textContent=t.newsButton;
+document.getElementById('roadmapTitle').textContent=t.roadmap;
+document.getElementById('roadmapSub').textContent=t.roadmapSub;
+document.getElementById('roadmapSteps').innerHTML=t.steps.map(s=>
+`<article class="step"><small>${s[0]}</small><h3>${s[1]}</h3><p>${s[2]}</p></article>`
+).join('');
+
+document.getElementById('faqTitle').textContent=t.faqTitle;
+document.getElementById('faqItems').innerHTML=t.faq.map((f,i)=>
+`<div class="faq-item"><button class="faq-question" onclick="this.parentElement.classList.toggle('active')">${f[0]} <span>＋</span></button><div class="faq-answer">${f[1]}</div></div>`
+).join('');
+
+document.getElementById('joinTitle').textContent=t.join;
+document.getElementById('joinText').textContent=t.joinText;
+document.getElementById('supportFooter').textContent=t.support;
+
+try{localStorage.setItem('vortex-language',lang)}catch(e){}
+}
+
+function toggleMenu(){
+document.getElementById('navlinks').classList.toggle('open');
+}
+
+const selector=document.getElementById('languageSelect');
+let saved='uk';
+try{saved=localStorage.getItem('vortex-language')||'uk'}catch(e){}
+selector.value=saved;
+render(saved);
+selector.addEventListener('change',()=>render(selector.value));
+</script>
+</body>
+</html>
